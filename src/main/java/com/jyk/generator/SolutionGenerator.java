@@ -62,6 +62,8 @@ public final class SolutionGenerator {
              * <p>
              * %s
              * <p>
+             * 💡 思路: %s
+             * <p>
              * 测试用例:
              *%s
              * <p>
@@ -97,6 +99,7 @@ public final class SolutionGenerator {
             isClassDesign ? "" : IMPORT_BLOCK,
             p.urlCn(), p.id(), p.titleCn(),
             p.descriptionCn(),
+            p.hint() != null && !p.hint().isBlank() ? p.hint() : "暂无提示",
             testComment,
             p.difficulty(), p.topic(), sourceLabel,
             className, indentedCode, testBody);

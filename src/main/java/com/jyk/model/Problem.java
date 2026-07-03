@@ -13,6 +13,7 @@ package com.jyk.model;
  * @param descriptionCn  Chinese problem description (brief)
  * @param starterCode    Java starter code template
  * @param testCases      example test cases (input → expected output)
+ * @param hint           解题思路提示 (1-2 sentences)
  */
 public record Problem(
     int id,
@@ -24,7 +25,8 @@ public record Problem(
     String source,
     String descriptionCn,
     String starterCode,
-    String testCases
+    String testCases,
+    String hint
 ) {
     public String url() {
         return "https://leetcode.com/problems/" + titleSlug + "/";
