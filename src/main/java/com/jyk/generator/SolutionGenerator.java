@@ -8,12 +8,13 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
-/**
- * Generates Java solution template files for selected problems.
- */
 public final class SolutionGenerator {
 
     private static final String OUTPUT_DIR = "src/main/java/com/jyk/solution";
+    private static final String IMPORT_BLOCK = """
+        import java.util.*;
+
+        """;
 
     private SolutionGenerator() {}
 
@@ -41,10 +42,22 @@ public final class SolutionGenerator {
             .reduce((a, b) -> a + "\n" + b)
             .orElse("");
 
+        // Generate test runner code
+        boolean isClassDesign = p.starterCode().trim().startsWith("class ");
+        String testBody;
+        if (isClassDesign) {
+            testBody = "        System.out.println(\"=== 本题为设计题，请参考 LeetCode 页面测试 ===\");\n"
+                + "        // " + p.testCases().replace("\n", "\n        // ");
+        } else {
+            String generated = TestCodeGenerator.generateMainBody(p.starterCode(), p.testCases());
+            testBody = generated.isEmpty() ?
+                "        System.out.println(\"请参考 JavaDoc 中的测试用例\");" : generated;
+        }
+
         return String.format("""
             package com.jyk.solution;
 
-            /**
+            %s/**
              * <a href="%s">LeetCode #%d — %s</a>
              * <p>
              * %s
@@ -57,15 +70,35 @@ public final class SolutionGenerator {
             public class %s {
             %s
 
+                // ===== 判题辅助: 直接运行 main 即可自测 =====
+
                 public static void main(String[] args) {
-                    // TODO: 在这里编写测试
-                    // 参考上方 JavaDoc 中的测试用例
+            %s
+                }
+
+                private static String formatResult(Object o) {
+                    if (o == null) return "null";
+                    if (o instanceof int[] a) return java.util.Arrays.toString(a);
+                    if (o instanceof String[] a) return java.util.Arrays.toString(a);
+                    if (o instanceof int[][] a) return java.util.Arrays.deepToString(a);
+                    if (o instanceof char[][] a) {
+                        var sb = new StringBuilder("[");
+                        for (int i = 0; i < a.length; i++) {
+                            if (i > 0) sb.append(", ");
+                            sb.append(java.util.Arrays.toString(a[i]));
+                        }
+                        return sb.append("]").toString();
+                    }
+                    if (o instanceof List<?> l) return l.toString();
+                    return o.toString();
                 }
             }
-            """, p.urlCn(), p.id(), p.titleCn(),
+            """,
+            isClassDesign ? "" : IMPORT_BLOCK,
+            p.urlCn(), p.id(), p.titleCn(),
             p.descriptionCn(),
             testComment,
             p.difficulty(), p.topic(), sourceLabel,
-            className, indentedCode);
+            className, indentedCode, testBody);
     }
 }

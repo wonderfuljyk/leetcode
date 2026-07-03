@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LeetCode Daily 5 — 每日刷题</title>
+    <!-- CodeMirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,7 +20,14 @@
         <div class="header-left">
             <span class="header-logo">🎯</span>
             <span class="header-title">每日 5 题</span>
-            <span class="header-date"></span>
+            <div class="date-nav">
+                <button class="date-arrow" id="btn-prev" title="前一天">◀</button>
+                <span class="header-date" id="date-display"></span>
+                <button class="date-arrow" id="btn-next" title="后一天">▶</button>
+                <button class="header-btn header-btn-sm" id="btn-today" style="display:none">📍 今天</button>
+            </div>
+            <span class="header-progress" id="progress-bar"></span>
+            <span class="header-streak" id="streak-info"></span>
         </div>
         <div class="header-right">
             <button class="header-btn" id="btn-reshuffle">🎲 重新随机</button>
@@ -26,20 +40,18 @@
 
         <!-- ── 左侧题目列表 ──────────────────────────────────── -->
         <aside class="sidebar">
-            <div class="sidebar-header">📋 今日题目</div>
-            <div class="problem-list">
-                <!-- JS 渲染 -->
-            </div>
+            <div class="sidebar-header" id="sidebar-title">📋 今日题目</div>
+            <div class="problem-list"></div>
         </aside>
 
         <!-- ── 右侧内容区 ────────────────────────────────────── -->
         <main class="content">
 
-            <!-- 题目详情 -->
             <div class="problem-detail">
                 <div class="problem-header">
                     <span class="problem-id">#1</span>
                     <span class="problem-name">两数之和</span>
+                    <button class="done-btn" id="btn-done" title="标记完成/未完成">⭐ 标记完成</button>
                 </div>
                 <div class="problem-title-en"></div>
                 <div class="problem-info">
@@ -57,19 +69,16 @@
                 </div>
             </div>
 
-            <!-- 题目描述 -->
             <div class="description-panel">
                 <div class="description-header">📖 题目描述</div>
                 <div class="description-content"></div>
             </div>
 
-            <!-- 测试用例 -->
             <div class="testcase-panel">
                 <div class="testcase-header">🧪 测试用例</div>
                 <div class="testcase-content"></div>
             </div>
 
-            <!-- 代码编辑器 -->
             <div class="editor-section">
                 <div class="editor-toolbar">
                     <span class="editor-lang">Java</span>
@@ -80,20 +89,12 @@
                     </div>
                 </div>
                 <div class="editor-container">
-                    <div class="line-numbers"><span>1</span></div>
-                    <textarea
-                        class="code-editor"
-                        placeholder="// 在这里写你的 Java 代码..."
-                        spellcheck="false"
-                        autocomplete="off"
-                        autocorrect="off"
-                        autocapitalize="off"
-                    ></textarea>
+                    <div id="code-editor"></div>
                 </div>
                 <div class="shortcuts-hint">
-                    <span><kbd>Ctrl</kbd>+<kbd>1</kbd>~<kbd>5</kbd> 切换题目</span>
+                    <span><kbd>Ctrl</kbd>+<kbd>1</kbd>~<kbd>5</kbd> 切换</span>
                     <span><kbd>Ctrl</kbd>+<kbd>S</kbd> 保存</span>
-                    <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> 复制</span>
+                    <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> 标记完成</span>
                     <span><kbd>Tab</kbd> 缩进</span>
                 </div>
             </div>

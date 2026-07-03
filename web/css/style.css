@@ -114,6 +114,68 @@ body {
     margin-left: 4px;
 }
 
+.header-progress {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-left: 12px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    font-weight: 600;
+}
+
+.header-progress.all-done {
+    color: var(--success);
+    background: rgba(63, 185, 80, 0.15);
+}
+
+.header-streak {
+    font-size: 13px;
+    color: var(--warning);
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+/* --- Date Navigation --------------------------------------------- */
+.date-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+}
+
+.date-arrow {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+
+.date-arrow:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.date-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.header-btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
 .header-right {
     display: flex;
     align-items: center;
@@ -420,6 +482,45 @@ body {
     color: #fff;
 }
 
+/* --- Done Button ------------------------------------------------ */
+.done-btn {
+    margin-left: auto;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.done-btn:hover {
+    border-color: var(--warning);
+    color: var(--warning);
+}
+
+.done-btn.is-done {
+    background: rgba(63, 185, 80, 0.15);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+/* Done card */
+.problem-card.card-done {
+    opacity: 0.6;
+}
+
+.problem-card.card-done.active {
+    opacity: 1;
+}
+
+.card-done-icon {
+    font-size: 13px;
+}
+
 /* --- Description Panel ------------------------------------------- */
 .description-panel {
     margin: 0 28px;
@@ -545,51 +646,36 @@ body {
     background: rgba(63, 185, 80, 0.1);
 }
 
-/* --- Code Editor ------------------------------------------------- */
+/* --- CodeMirror -------------------------------------------------- */
 .editor-container {
     flex: 1;
-    display: flex;
     overflow: hidden;
     background: var(--bg-editor);
 }
 
-.line-numbers {
-    padding: 16px 0;
-    width: 50px;
-    min-width: 50px;
-    text-align: right;
-    user-select: none;
-    overflow: hidden;
+.editor-container .CodeMirror {
+    height: 100% !important;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 13px;
+    background: var(--bg-editor);
+    color: var(--text-primary);
+}
+
+.editor-container .CodeMirror-gutters {
+    background: var(--bg-secondary);
     border-right: 1px solid var(--border);
 }
 
-.line-numbers span {
-    display: block;
-    padding: 0 12px 0 8px;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-    font-size: 13px;
-    line-height: 1.6;
+.editor-container .CodeMirror-linenumber {
     color: var(--text-muted);
 }
 
-.code-editor {
-    flex: 1;
-    border: none;
-    outline: none;
-    resize: none;
-    padding: 16px 20px;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text-primary);
-    background: var(--bg-editor);
-    tab-size: 4;
-    white-space: pre;
-    overflow: auto;
+[data-theme="light"] .editor-container .CodeMirror {
+    background: #fff;
 }
 
-.code-editor::placeholder {
-    color: var(--text-muted);
+[data-theme="light"] .editor-container .CodeMirror-gutters {
+    background: #f6f8fa;
 }
 
 /* --- Keyboard Shortcuts Footer ---------------------------------- */
