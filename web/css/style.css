@@ -1,0 +1,652 @@
+/* ================================================================
+   LeetCode Daily 5 — Stylesheet
+   LeetCode-inspired dark theme with light mode support
+   ================================================================ */
+
+/* --- CSS Variables (Dark Theme by default) --------------------- */
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #0f3460;
+    --bg-card-hover: #1a4a8a;
+    --bg-card-active: #1a508b;
+    --bg-editor: #0d1117;
+    --bg-input: #161b22;
+    --bg-header: #0d1b36;
+    --text-primary: #e0e0e0;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --border: #30363d;
+    --border-active: #58a6ff;
+    --accent: #00d2ff;
+    --accent-glow: rgba(0, 210, 255, 0.15);
+    --easy: #00b8a3;
+    --easy-bg: rgba(0, 184, 163, 0.15);
+    --medium: #ffc01e;
+    --medium-bg: rgba(255, 192, 30, 0.15);
+    --hard: #ff375f;
+    --hard-bg: rgba(255, 55, 95, 0.15);
+    --success: #3fb950;
+    --warning: #d29922;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --radius: 8px;
+    --transition: 0.2s ease;
+}
+
+/* --- Light Theme ------------------------------------------------- */
+[data-theme="light"] {
+    --bg-primary: #f6f8fa;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f4f8;
+    --bg-card-active: #ddf4ff;
+    --bg-editor: #ffffff;
+    --bg-input: #ffffff;
+    --bg-header: #ffffff;
+    --text-primary: #24292f;
+    --text-secondary: #57606a;
+    --text-muted: #8c959f;
+    --border: #d0d7de;
+    --border-active: #0969da;
+    --accent: #0969da;
+    --accent-glow: rgba(9, 105, 218, 0.1);
+    --easy-bg: rgba(0, 184, 163, 0.1);
+    --medium-bg: rgba(191, 135, 0, 0.1);
+    --hard-bg: rgba(207, 34, 46, 0.1);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Reset & Base ------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    transition: background var(--transition), color var(--transition);
+}
+
+/* --- Header ------------------------------------------------------- */
+.header {
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    font-size: 20px;
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+}
+
+.header-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-left: 4px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.header-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-card);
+}
+
+/* --- Main Layout -------------------------------------------------- */
+.main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* --- Left Sidebar ------------------------------------------------ */
+.sidebar {
+    width: 320px;
+    min-width: 320px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: background var(--transition);
+}
+
+.sidebar-header {
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.problem-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.problem-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.problem-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+/* --- Problem Card ------------------------------------------------ */
+.problem-card {
+    background: var(--bg-card);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+}
+
+.problem-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(2px);
+}
+
+.problem-card.active {
+    background: var(--bg-card-active);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.problem-card.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.card-number {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.card-title-en {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* --- Source Badge (small, in card) ------------------------------- */
+.source-badge-sm {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.source-badge-sm.source-hot100 {
+    color: #ff6b35;
+    background: rgba(255, 107, 53, 0.15);
+}
+
+.source-badge-sm.source-top150 {
+    color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.15);
+}
+
+/* --- Difficulty Badges ------------------------------------------ */
+.difficulty-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.difficulty-badge.easy {
+    color: var(--easy);
+    background: var(--easy-bg);
+}
+
+.difficulty-badge.medium {
+    color: var(--medium);
+    background: var(--medium-bg);
+}
+
+.difficulty-badge.hard {
+    color: var(--hard);
+    background: var(--hard-bg);
+}
+
+/* --- Topic Tag --------------------------------------------------- */
+.topic-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(139, 148, 158, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* --- Right Panel ------------------------------------------------- */
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+/* --- Problem Detail ---------------------------------------------- */
+.problem-detail {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.problem-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.problem-id {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.problem-name {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.problem-title-en {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.problem-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* --- Source Badge (detail) -------------------------------------- */
+.source-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.source-badge.source-hot100 {
+    color: #ff6b35;
+    background: rgba(255, 107, 53, 0.15);
+    border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+.source-badge.source-top150 {
+    color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.problem-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    transition: all var(--transition);
+}
+
+.problem-url:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.problem-url svg {
+    width: 14px;
+    height: 14px;
+}
+
+.problem-url-cn {
+    border-color: var(--text-muted);
+    color: var(--text-secondary);
+}
+
+.problem-url-cn:hover {
+    background: var(--text-secondary);
+    color: #fff;
+}
+
+/* --- Description Panel ------------------------------------------- */
+.description-panel {
+    margin: 0 28px;
+    padding: 14px 18px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    flex-shrink: 0;
+    max-height: 180px;
+    overflow-y: auto;
+    transition: background var(--transition);
+}
+
+.description-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.description-content {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* --- Test Case Panel --------------------------------------------- */
+.testcase-panel {
+    margin: 8px 28px 0;
+    padding: 12px 18px;
+    background: var(--bg-editor);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    flex-shrink: 0;
+    max-height: 130px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    transition: background var(--transition);
+}
+
+.testcase-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--warning);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.testcase-content {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* --- Editor Section ---------------------------------------------- */
+.editor-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 28px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.editor-lang {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.editor-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    transition: all var(--transition);
+}
+
+.editor-btn:hover {
+    background: var(--bg-card-hover);
+}
+
+.editor-btn.copy-btn {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.editor-btn.copy-btn:hover {
+    opacity: 0.9;
+}
+
+.editor-btn.save-btn {
+    color: var(--success);
+    border-color: var(--success);
+}
+
+.editor-btn.save-btn:hover {
+    background: rgba(63, 185, 80, 0.1);
+}
+
+/* --- Code Editor ------------------------------------------------- */
+.editor-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background: var(--bg-editor);
+}
+
+.line-numbers {
+    padding: 16px 0;
+    width: 50px;
+    min-width: 50px;
+    text-align: right;
+    user-select: none;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+}
+
+.line-numbers span {
+    display: block;
+    padding: 0 12px 0 8px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.code-editor {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--bg-editor);
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+}
+
+.code-editor::placeholder {
+    color: var(--text-muted);
+}
+
+/* --- Keyboard Shortcuts Footer ---------------------------------- */
+.shortcuts-hint {
+    padding: 6px 28px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.shortcuts-hint kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+/* --- Toast ------------------------------------------------------- */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--success);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* --- Responsive: Stack on small screens -------------------------- */
+@media (max-width: 768px) {
+    .main {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        max-height: 40%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}

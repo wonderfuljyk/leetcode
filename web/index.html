@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Daily 5 — 每日刷题</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ═══ 顶栏 ═════════════════════════════════════════════════ -->
+    <header class="header">
+        <div class="header-left">
+            <span class="header-logo">🎯</span>
+            <span class="header-title">每日 5 题</span>
+            <span class="header-date"></span>
+        </div>
+        <div class="header-right">
+            <button class="header-btn" id="btn-reshuffle">🎲 重新随机</button>
+            <button class="theme-toggle" title="切换主题">🌙</button>
+        </div>
+    </header>
+
+    <!-- ═══ 主体 ═════════════════════════════════════════════════ -->
+    <div class="main">
+
+        <!-- ── 左侧题目列表 ──────────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="sidebar-header">📋 今日题目</div>
+            <div class="problem-list">
+                <!-- JS 渲染 -->
+            </div>
+        </aside>
+
+        <!-- ── 右侧内容区 ────────────────────────────────────── -->
+        <main class="content">
+
+            <!-- 题目详情 -->
+            <div class="problem-detail">
+                <div class="problem-header">
+                    <span class="problem-id">#1</span>
+                    <span class="problem-name">两数之和</span>
+                </div>
+                <div class="problem-title-en"></div>
+                <div class="problem-info">
+                    <span class="difficulty-badge easy">简单</span>
+                    <span class="topic-tag">Array</span>
+                    <span class="source-badge source-hot100">🔥 Hot 100</span>
+                    <a class="problem-url" href="#" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M10.604 1h4.146a.25.25 0 01.25.25v4.146a.25.25 0 01-.427.177L13.03 4.03 9.28 7.78a.75.75 0 01-1.06-1.06l3.75-3.75-1.543-1.543A.25.25 0 0110.604 1zM3.75 2A1.75 1.75 0 002 3.75v8.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0014 12.25v-3.5a.75.75 0 00-1.5 0v3.5a.25.25 0 01-.25.25h-8.5a.25.25 0 01-.25-.25v-8.5a.25.25 0 01.25-.25h3.5a.75.75 0 000-1.5h-3.5z"></path></svg>
+                        LeetCode
+                    </a>
+                    <a class="problem-url problem-url-cn" href="#" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M10.604 1h4.146a.25.25 0 01.25.25v4.146a.25.25 0 01-.427.177L13.03 4.03 9.28 7.78a.75.75 0 01-1.06-1.06l3.75-3.75-1.543-1.543A.25.25 0 0110.604 1zM3.75 2A1.75 1.75 0 002 3.75v8.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0014 12.25v-3.5a.75.75 0 00-1.5 0v3.5a.25.25 0 01-.25.25h-8.5a.25.25 0 01-.25-.25v-8.5a.25.25 0 01.25-.25h3.5a.75.75 0 000-1.5h-3.5z"></path></svg>
+                        力扣中文
+                    </a>
+                </div>
+            </div>
+
+            <!-- 题目描述 -->
+            <div class="description-panel">
+                <div class="description-header">📖 题目描述</div>
+                <div class="description-content"></div>
+            </div>
+
+            <!-- 测试用例 -->
+            <div class="testcase-panel">
+                <div class="testcase-header">🧪 测试用例</div>
+                <div class="testcase-content"></div>
+            </div>
+
+            <!-- 代码编辑器 -->
+            <div class="editor-section">
+                <div class="editor-toolbar">
+                    <span class="editor-lang">Java</span>
+                    <div class="editor-actions">
+                        <button class="editor-btn save-btn" id="btn-save">💾 保存</button>
+                        <button class="editor-btn" id="btn-reset">🔄 重置</button>
+                        <button class="editor-btn copy-btn" id="btn-copy">📋 复制代码</button>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <div class="line-numbers"><span>1</span></div>
+                    <textarea
+                        class="code-editor"
+                        placeholder="// 在这里写你的 Java 代码..."
+                        spellcheck="false"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                    ></textarea>
+                </div>
+                <div class="shortcuts-hint">
+                    <span><kbd>Ctrl</kbd>+<kbd>1</kbd>~<kbd>5</kbd> 切换题目</span>
+                    <span><kbd>Ctrl</kbd>+<kbd>S</kbd> 保存</span>
+                    <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> 复制</span>
+                    <span><kbd>Tab</kbd> 缩进</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast"></div>
+
+    <script src="js/problems.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
